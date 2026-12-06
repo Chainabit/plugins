@@ -80,6 +80,16 @@ does not establish byte identity. Validator tests must include replacement of
 the producer's path after capture and verify that parsing and reported identity
 still refer to the same bytes.
 
+## Work and notifications
+
+In this version a plugin cannot observe or act on work. The contract has no permission,
+capability, or manifest field for Bits, dispatches, devices, executors, or notifications, so a
+plugin can neither read them nor create, change, run, or cancel them, and it cannot send or
+receive notifications. Nothing a plugin declares grants that authority, and a host must not
+treat any existing permission, such as `network.connect`, `workspace.read`, or `credential.use`,
+as granting it. A future version that adds such an interaction must introduce it as an explicit,
+separately reviewed permission rather than extending an existing one.
+
 ## Trust model
 
 File integrity, package integrity, publisher identity, publisher trust, security review, and
