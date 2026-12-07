@@ -1,6 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://chainabit.com/spec/permissions.schema.json",
+  "description": "Permission disclosure for a plugin. In this version no permission covers Bits, dispatches, devices, executors, or notifications: a plugin cannot observe or act on them, and no listed value grants that authority.",
   "type": "object",
   "required": ["permissionModelVersion", "requested"],
   "properties": {
