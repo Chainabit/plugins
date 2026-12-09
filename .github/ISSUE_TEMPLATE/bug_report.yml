@@ -1,0 +1,33 @@
+name: Bug report
+description: A plugin, validator or marketplace entry does not behave as documented
+labels: ["type:fix", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not paste secrets, tokens or private endpoints. Report vulnerabilities privately through the security advisory link.
+  - type: input
+    id: plugin
+    attributes:
+      label: Plugin or file
+      description: The plugin id, or the validator or spec file, that is affected.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The commands you ran, for example `node tooling/validate-marketplace.mjs`.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual behaviour
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Node version and operating system.
