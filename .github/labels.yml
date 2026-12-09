@@ -14,7 +14,6 @@
 - {name: "help wanted", color: "008672", description: "Maintainers welcome a contribution"}
 - {name: "agent:ready", color: "0e8a16", description: "Scoped well enough for a coding agent to take"}
 - {name: "triage", color: "ededed", description: "Needs a first look"}
-- {name: "dependencies", color: "0366d6", description: "Dependency update"}
 - {name: "stale", color: "ffffff", description: "No recent activity"}
 - {name: "area:marketplace", color: "5319e7", description: "Marketplace index"}
 - {name: "area:spec", color: "5319e7", description: "Public contracts"}
