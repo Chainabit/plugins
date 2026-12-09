@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and discussion
+    url: https://github.com/Chainabit/plugins/discussions
+    about: Ask how to author, install or compose a plugin.
+  - name: Report a vulnerability or malicious plugin content
+    url: https://github.com/Chainabit/plugins/security/advisories/new
+    about: Report privately. Do not open a public issue with a secret, exploit or private endpoint.

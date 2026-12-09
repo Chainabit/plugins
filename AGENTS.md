@@ -41,8 +41,8 @@ node tooling/run-skill-tests.mjs                        # every skill's own exec
 node tooling/validate-marketplace.mjs --write-bundles   # regenerate bundle.json inventories
 ```
 
-CI runs exactly these five, plus a credential-pattern scan, on PRs and pushes to `main`,
-`development`, `development-rebased`. A second job, `skill-pdf-production`, runs
+CI runs exactly these five, plus a credential-pattern scan, on every PR and every push to `main`
+(`marketplace.yml`). `skill-pdf-production.yml`, path-filtered, runs
 `bash tooling/run-skill-pdf-production-tests.sh`: skill-pdf's tests on the sandbox renderer pins
 (WeasyPrint, pypdf, IBM Plex), failing if any test is skipped. The script installs packages and
 fonts system-wide, so run it in a throwaway container, not on a workstation.
@@ -104,6 +104,24 @@ CODEOWNERS-gated as contract and supply-chain boundaries. Changes there need exp
 `registry/` is not a data store — it documents that trust and verification badges are **not**
 settable by editing this repo. Absence of a trust record means "not verified", never "verified
 false".
+
+## Git workflow (GitHub Flow)
+
+`main` is the only long-lived branch and is always releasable. There is no `development` branch and
+no separate branching document: this section is the whole policy.
+
+* Branch from the latest `main`: `git fetch origin && git switch -c <type>/<short-description> origin/main`.
+  `<type>` is a Conventional Commit type (`feat`, `fix`, `docs`, `chore`, `refactor`, `perf`, `test`,
+  `ci`, `build`); the rest is lowercase kebab-case.
+* Keep the branch current with `git fetch origin && git rebase origin/main`. Never `git merge origin/main`
+  into it, never a merge-style `git pull`, never the GitHub "Update branch" merge button. Force-push only
+  your own branch, with `--force-with-lease`.
+* Open a pull request into `main`. The PR title is a Conventional Commit (CI checks it) because it becomes
+  the squash commit, and the body says `Closes #<issue>`.
+* Merge with **Squash and merge** once CI is green. The head branch is deleted automatically. `main` stays
+  linear: no merge commits, no direct pushes, no force-push.
+* Agents work in a worktree created from `origin/main` and open a pull request; they never push to `main`.
+* `main` is the marketplace: installs resolve entries by immutable revision and digest, so a merge never rewrites a published plugin version.
 
 ## Public repository
 

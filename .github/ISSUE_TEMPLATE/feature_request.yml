@@ -1,0 +1,25 @@
+name: Feature request
+description: Propose a new plugin, skill or change to the plugin contract
+labels: ["type:feat", "triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What can you not do today, and who needs it?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: How will we know it is done? One checkable statement per line.
+      placeholder: "- [ ] The validator rejects ..."
+    validations:
+      required: true

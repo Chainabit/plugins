@@ -1,0 +1,41 @@
+"area:marketplace":
+  - changed-files:
+      - any-glob-to-any-file:
+          - "marketplace.json"
+          - "registry/**"
+"area:spec":
+  - changed-files:
+      - any-glob-to-any-file:
+          - "spec/**"
+"area:tooling":
+  - changed-files:
+      - any-glob-to-any-file:
+          - "tooling/**"
+"area:plugins":
+  - changed-files:
+      - any-glob-to-any-file:
+          - "ai/**"
+          - "artifacts/**"
+          - "cloud/**"
+          - "data/**"
+          - "databases/**"
+          - "devops/**"
+          - "foundations/**"
+          - "frameworks/**"
+          - "infrastructure/**"
+          - "languages/**"
+          - "personas/**"
+          - "providers/**"
+          - "security/**"
+          - "testing/**"
+          - "web/**"
+          - "skill-website/**"
+"area:docs":
+  - changed-files:
+      - any-glob-to-any-file:
+          - "*.md"
+          - "docs/**"
+"area:ci":
+  - changed-files:
+      - any-glob-to-any-file:
+          - ".github/**"

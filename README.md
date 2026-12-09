@@ -108,4 +108,4 @@ permission disclosure, so a version 1 consumer can continue reading legacy file-
 Each plugin lives in its own category folder containing a `chainabit-plugin.json` manifest plus
 whatever `components{}` it declares. Add it to `marketplace.json` in the same change. See
 [`spec/README.md`](spec/README.md) and [`CONTRIBUTING.md`](CONTRIBUTING.md) for the public
-authoring and release contract.
+authoring and release contract. Pull requests target `main` and are squash-merged; the workflow is in [`CONTRIBUTING.md`](CONTRIBUTING.md).

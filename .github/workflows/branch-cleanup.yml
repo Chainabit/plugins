@@ -1,0 +1,45 @@
+name: Branch cleanup
+
+# Weekly: delete agent and bot branches that have no open pull request and no commit for 14 days.
+# Merged pull request branches are already removed by "Automatically delete head branches".
+on:
+  schedule:
+    - cron: "41 4 * * 0"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: List the branches that would be deleted without deleting them
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pull-requests: read
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete stale agent and bot branches
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
+        run: |
+          set -euo pipefail
+          cutoff="$(date -u -d '14 days ago' +%s)"
+          gh api --paginate "repos/$REPO/branches?per_page=100" --jq '.[] | select(.protected | not) | .name' \
+            | { grep -E '^(claude|codex|agent|copilot|dependabot|renovate)/' || true; } \
+            | while read -r branch; do
+                encoded="$(jq -rn --arg b "$branch" '$b | @uri')"
+                committed="$(gh api "repos/$REPO/commits/$encoded" --jq '.commit.committer.date')"
+                [ "$(date -u -d "$committed" +%s)" -lt "$cutoff" ] || continue
+                open="$(gh pr list -R "$REPO" --head "$branch" --state open --json number --jq 'length')"
+                [ "$open" = "0" ] || continue
+                if [ "$DRY_RUN" = "true" ]; then
+                  echo "would delete $branch (last commit $committed)"
+                else
+                  gh api -X DELETE "repos/$REPO/git/refs/heads/$branch"
+                  echo "deleted $branch (last commit $committed)"
+                fi
+              done

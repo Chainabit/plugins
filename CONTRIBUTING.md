@@ -16,3 +16,15 @@
 The CI check is required for pull requests and protected branch updates. A failed validator is a
 contract failure, not a formatting preference. Compatibility aliases must declare `composition.role`
 `compatibility`, `composition.aliasOf`, and the canonical dependency without duplicating payload.
+
+## Workflow (GitHub Flow)
+
+`main` is the only long-lived branch. There is no `development` branch.
+
+1. Branch from the latest `main`: `git fetch origin && git switch -c <type>/<short-description> origin/main`
+   (`<type>` is a Conventional Commit type such as `feat`, `fix`, `docs` or `chore`).
+2. Commit in small steps. Update your branch with `git fetch origin && git rebase origin/main`; do not merge
+   `main` into it.
+3. Open a pull request into `main`. Its title must be a Conventional Commit (`docs: fix the quickstart`), and
+   its description should say `Closes #<issue>`.
+4. After CI is green a maintainer merges with **Squash and merge**. Your branch is deleted automatically.
