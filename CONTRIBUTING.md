@@ -13,6 +13,8 @@
 6. Run `node tooling/validate-marketplace.mjs`, `node --test tooling/marketplace-contract.test.mjs`,
    and a representative composition resolution before opening a pull request.
 
+7. Keep history linear. Branch from `development`, update with `git fetch origin && git rebase origin/development` (never merge `development` or `main` into your branch), and merge the pull request with **Squash and merge** using a Conventional Commit title. `development` is promoted to `main` by fast-forward.
+
 The CI check is required for pull requests and protected branch updates. A failed validator is a
 contract failure, not a formatting preference. Compatibility aliases must declare `composition.role`
 `compatibility`, `composition.aliasOf`, and the canonical dependency without duplicating payload.

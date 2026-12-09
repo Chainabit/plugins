@@ -105,6 +105,15 @@ CODEOWNERS-gated as contract and supply-chain boundaries. Changes there need exp
 settable by editing this repo. Absence of a trust record means "not verified", never "verified
 false".
 
+## Git history
+
+History is linear: no merge commits on `development` or `main`.
+
+* Task branch → `development`: **Squash and merge** through a PR. The PR title is a Conventional Commit.
+* Update a task branch with `git fetch origin && git rebase origin/development`. Never `git merge origin/development` or `origin/main` into it, never a merge-style `git pull` and never the GitHub "Update branch" merge button. Force-push only your own task branch, with `--force-with-lease`.
+* `development` → `main`: fast-forward (`git push origin origin/development:main` after `git merge-base --is-ancestor origin/main origin/development`), only when the owner asks. If a PR is required, use **Create a merge commit**: never squash (release versions are computed from the individual commits) and never "Rebase and merge" (it rewrites SHAs).
+* Merge `main` back into `development` only when `git rev-list --count origin/development..origin/main` is not `0` (a hotfix). A fast-forward promotion needs none.
+
 ## Public repository
 
 This repo is public. Never add internal service or type names, private source paths, internal
