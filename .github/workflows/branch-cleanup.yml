@@ -29,7 +29,7 @@ jobs:
           set -euo pipefail
           cutoff="$(date -u -d '14 days ago' +%s)"
           gh api --paginate "repos/$REPO/branches?per_page=100" --jq '.[] | select(.protected | not) | .name' \
-            | { grep -E '^(claude|codex|agent|copilot|dependabot|renovate)/' || true; } \
+            | { grep -E '^(claude|codex|agent|copilot|renovate)/' || true; } \
             | while read -r branch; do
                 encoded="$(jq -rn --arg b "$branch" '$b | @uri')"
                 committed="$(gh api "repos/$REPO/commits/$encoded" --jq '.commit.committer.date')"
