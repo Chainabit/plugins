@@ -2,7 +2,7 @@ name: Label pull requests
 
 # Labels a pull request by the paths it changes (.github/labeler.yml). Reads the config from main.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened]
 
 permissions:

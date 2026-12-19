@@ -2,7 +2,7 @@ name: PR title
 
 # The pull request title becomes the squash commit on main, so it must be a Conventional Commit.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, edited, synchronize, reopened]
 
 permissions:
