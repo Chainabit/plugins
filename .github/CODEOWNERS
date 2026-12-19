@@ -1,6 +1,3 @@
-# Default review owner.
-* @ofcskn
-
 # Contract and supply-chain boundaries need explicit review.
 /spec/ @ofcskn
 /tooling/ @ofcskn
@@ -8,3 +5,4 @@
 /SECURITY.md @ofcskn
 /security/ @ofcskn
 /providers/ @ofcskn
+/.github/ @ofcskn
